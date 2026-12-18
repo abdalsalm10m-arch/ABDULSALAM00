@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تخرجت وبعدين؟ | اختبار المهارات</title>
+<style>
+  :root {
+    --gold: #D99B00;
+    --gold-light: #F5C04A;
+    --gold-soft: #FFF4D6;
+    --charcoal: #1C1C1E;
+    --slate: #3A4A5A;
+    --glass: #6B7C8F;
+    --bg-warm: #FDF6E9;
+    --white: #FFFFFF;
+    --border: #EAD9B5;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, #FDF6E9 0%, #F5E6CC 45%, #6B7C8F 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    color: var(--charcoal);
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.94);
+    width: 100%;
+    max-width: 760px;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 18px 45px rgba(28, 28, 30, 0.22);
+    border: 1px solid rgba(217, 155, 0, 0.25);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    display: block;
+    margin-bottom: 18px;
+    border: 2px solid rgba(217, 155, 0, 0.35);
+  }
+
+  .hero-img.compact {
+    max-height: 130px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    color: var(--charcoal);
+    font-size: 24px;
+  }
+
+  .gold-text {
+    color: var(--gold);
+  }
+
+  .sub {
+    color: var(--slate);
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid #E8D8B8;
+    background: var(--bg-warm);
+    font-size: 16px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    color: var(--charcoal);
+  }
+
+  .name-input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .progress {
+    height: 10px;
+    background: #EFE6D3;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--slate), var(--gold));
+    width: 0%;
+    transition: width .3s;
+  }
+
+  .counter {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .question {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  .option {
+    display: block;
+    width: 100%;
+    text-align: right;
+    background: var(--bg-warm);
+    border: 2px solid #E8D8B8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+    color: var(--charcoal);
+  }
+
+  .option:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    transform: translateX(-3px);
+  }
+
+  .btn-main {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, var(--charcoal), var(--slate));
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: .2s;
+  }
+
+  .btn-main:hover {
+    background: linear-gradient(90deg, var(--gold), #B88200);
+    color: var(--charcoal);
+  }
+
+  .result-title {
+    font-size: 23px;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    margin: 4px 4px 4px 0;
+    font-weight: bold;
+  }
+
+  .strong {
+    background: var(--gold-soft);
+    color: #7A5500;
+    border: 1px solid var(--gold);
+  }
+
+  .weak {
+    background: #EEF2F6;
+    color: var(--slate);
+    border: 1px solid #C9D5E2;
+  }
+
+  .skill-row { margin: 12px 0; }
+
+  .skill-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--charcoal);
+  }
+
+  .bar {
+    height: 12px;
+    background: #EFE6D3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--slate), var(--gold));
+    border-radius: 999px;
+  }
+
+  .note {
+    background: var(--bg-warm);
+    border-right: 4px solid var(--gold);
+    padding: 13px;
+    border-radius: 12px;
+    color: var(--slate);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 18px;
+  }
+
+  .brand-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--glass);
+  }
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+
+<script>
+// الرابط الجديد الخاص بك
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4P_40rjbwsT4xsp1IJPSd6wYG7uNhup3yFjyhZfuaXdbb8NeaTCOmgzP3CrNNtGBU0A/exec";
+
+const skills = {
+  communication: "التواصل",
+  problem_solving: "حل المشكلات",
+  time_management: "إدارة الوقت",
+  teamwork: "العمل الجماعي",
+  leadership: "القيادة",
+  adaptability: "التكيف"
+};
+
+const questions = [
+  {
+    q: "ماذا تفعل إذا طلب منك شرح فكرة معقدة لزميل جديد لا يعرف عنها شيئًا؟",
+    options: [
+      { t: "أبسط الفكرة باستخدام أمثلة، وأتأكد من فهمه لها خطوة بخطوة.", s: "communication" },
+      { t: "أقسم الفكرة إلى أجزاء صغيرة، وأشرح كل جزء على حدة.", s: "problem_solving" },
+      { t: "أقدم له ملخصًا سريعًا، وأطلب منه الرجوع إلي إذا احتاج إلى توضيح.", s: "time_management" },
+      { t: "أشركه في تطبيق عملي مباشر ليتعلم من خلال الممارسة.", s: "teamwork" }
+    ]
+  },
+  {
+    q: "إذا تأخر فريقك عن موعد تسليم العمل، فما أول تصرف تقوم به؟",
+    options: [
+      { t: "أتواصل مع أعضاء الفريق لتوضيح الموقف.", s: "communication" },
+      { t: "أقترح حلولًا عملية.", s: "problem_solving" },
+      { t: "أعيد ترتيب الأولويات وأعدل الجدول الزمني.", s: "time_management" },
+      { t: "أجمع الفريق في اجتماع قصير لرفع معنوياتهم وتحفيزهم.", s: "leadership" }
+    ]
+  },
+  {
+    q: "إذا تغيرت خطة العمل فجأة قبل بدء التنفيذ، فماذا تفعل؟",
+    options: [
+      { t: "أتقبل التغيير وأعدل أسلوبي بسرعة.", s: "adaptability" },
+      { t: "أستفسر عن أسباب التغيير وأوضح تأثيره.", s: "communication" },
+      { t: "أبحث عن بدائل وأقارن بينها لاختيار الأنسب.", s: "problem_solving" },
+      { t: "أعيد توزيع المهام وفق الخطة الجديدة وأتابع تنفيذها.", s: "leadership" }
+    ]
+  },
+  {
+    q: "إذا كانت لديك مهام كثيرة ووقت محدود، كيف تتصرف؟",
+    options: [
+      { t: "أرتب المهام حسب أهميتها ومواعيد تسليمها.", s: "time_management" },
+      { t: "أفوض بعض المهام إلى زملاء أثق بقدراتهم.", s: "leadership" },
+      { t: "أطلب من المسؤول توضيح الأولويات.", s: "communication" },
+      { t: "أبدأ بإنجاز المهام الأسهل للحفاظ على حماسي.", s: "adaptability" }
+    ]
+  },
+  {
+    q: "إذا نشب خلاف بين زميلين في فريق العمل، فما الدور الذي تؤديه غالبًا؟",
+    options: [
+      { t: "أستمع إلى الطرفين وأساعدهما في الوصول إلى حل مشترك.", s: "communication" },
+      { t: "أركز على معالجة أسباب الخلاف بدلًا من التركيز على الأشخاص.", s: "problem_solving" },
+      { t: "أذكرهما بأهداف الفريق وأوجه جهودهما نحو تحقيقها.", s: "teamwork" },
+      { t: "أتخذ قرارًا واضحًا وأحدد مسؤوليات كل طرف.", s: "leadership" }
+    ]
+  },
+  {
+    q: "إذا كلفت بمشروع جديد لا تعرف تفاصيله جيدًا، فماذا تفعل؟",
+    options: [
+      { t: "أبحث عن المعلومات وأتعلم بسرعة من خلال التجربة.", s: "adaptability" },
+      { t: "أستعين بأصحاب الخبرة وأجمع المعلومات اللازمة.", s: "communication" },
+      { t: "أتركه أو أتجنبه.", s: "adaptability", v: 0 },
+      { t: "أشكل فريقًا صغيرًا لتوزيع مهام البحث والاستكشاف.", s: "teamwork" }
+    ]
+  },
+  {
+    q: "إذا لاحظت أن أحد أعضاء الفريق لا يشارك بفاعلية، فماذا تفعل؟",
+    options: [
+      { t: "أتحدث معه بشكل فردي وأشجعه على المشاركة.", s: "communication" },
+      { t: "أكلفه بمهمة واضحة تتناسب مع قدراته.", s: "leadership" },
+      { t: "أشركه في نشاط جماعي لتشجيعه على التفاعل.", s: "teamwork" },
+      { t: "أمنحه بعض الوقت وأراقب ما إذا كان يحتاج إلى المساعدة.", s: "adaptability" }
+    ]
+  },
+  {
+    q: "إذا واجهت مشكلة تقنية تعطل سير عملك، فما أول خطوة تقوم بها؟",
+    options: [
+      { t: "أجرب حلولًا بديلة وسريعة لتجاوز المشكلة.", s: "problem_solving" },
+      { t: "أبحث عن حل مناسب أو أستعين بشخص مختص.", s: "communication" },
+      { t: "أستغل الوقت في إنجاز مهام أخرى حتى تحل المشكلة.", s: "time_management" },
+      { t: "أطلب من أحد الزملاء مساعدتي في حل المشكلة.", s: "teamwork" }
+    ]
+  },
+  {
+    q: "إذا فشلت خطة كنت مسؤولًا عن تنفيذها، فماذا تفعل؟",
+    options: [
+      { t: "أحلل أسباب الفشل وأعمل على تعديل الخطة.", s: "problem_solving" },
+      { t: "أعترف بالأخطاء وأوضح الموقف.", s: "communication" },
+      { t: "أتحمل المسؤولية وأقود جهود تصحيح المسار.", s: "leadership" },
+      { t: "أتقبل النتيجة وأبدأ في تنفيذ خطة بديلة.", s: "adaptability" }
+    ]
+  },
+  {
+    q: "إذا طلب منك مديرك إنجاز مهمة عاجلة بينما أنت مشغول بمهمة أخرى، فماذا تفعل؟",
+    options: [
+      { t: "أستوضح الأولويات وأعيد ترتيب جدول أعمالي.", s: "time_management" },
+      { t: "أقترح حلًا مناسبًا يساعد على إنجاز المهمتين.", s: "problem_solving" },
+      { t: "أتفاوض بشأن موعد التسليم وأوضح حجم العمل المطلوب.", s: "communication" },
+      { t: "أتكيف مع الموقف وأبدأ بتنفيذ المهمة العاجلة فورًا.", s: "adaptability" }
+    ]
+  },
+  {
+    q: "خلال مشروع جماعي، لاحظت أن الفريق يعمل دون خطة واضحة، فماذا تفعل؟",
+    options: [
+      { t: "أقترح تقسيم العمل وتحديد مسؤوليات كل عضو.", s: "teamwork" },
+      { t: "أبادر بإعداد خطة عمل وأعرضها على الفريق.", s: "leadership" },
+      { t: "أطرح أسئلة لفهم الهدف وتحديد أوجه القصور.", s: "problem_solving" },
+      { t: "أنتظر التوجيهات وأتكيف مع القرارات التي يتخذها الفريق.", s: "adaptability" }
+    ]
+  },
+  {
+    q: "إذا اقترب موعد تسليم المشروع ولم يتبقَّ وقتٌ كافٍ، كيف تتصرف؟",
+    options: [
+      { t: "أرتب المهام حسب أهميتها وأبدأ بإنجاز الأكثر تأثيرًا.", s: "time_management" },
+      { t: "أبحث عن حلول سريعة لمعالجة أكبر العقبات.", s: "problem_solving" },
+      { t: "أطلب مساعدة الزملاء لإنجاز الأجزاء المتبقية.", s: "teamwork" }
+    ]
+  },
+  {
+    q: "إذا اكتشفت وجود خطأ في عملك بعد تسليمه، فماذا تفعل؟",
+    options: [
+      { t: "أعترف بالخطأ وأعمل على تصحيحه في أسرع وقت.", s: "adaptability" },
+      { t: "أحلل أسباب الخطأ وأتخذ إجراءات تمنع تكراره.", s: "problem_solving" },
+      { t: "أتحمل المسؤولية وأقود عملية تصحيح الخطأ.", s: "leadership" }
+    ]
+  },
+  {
+    q: "كيف تتعامل مع يوم مزدحم بالمهام والاجتماعات؟",
+    options: [
+      { t: "أخطط ليومي وأحدد أولوياتي بوضوح.", s: "time_management" },
+      { t: "أخصص وقتًا لإنجاز المهام وأعيد تنظيم مواعيد الاجتماعات عند الحاجة.", s: "communication" },
+      { t: "أتفق مع الفريق على توزيع المهام لتخفيف ضغط العمل.", s: "teamwork" },
+      { t: "أحدد العقبات المحتملة التي قد تعطل سير العمل وأعمل على معالجتها.", s: "problem_solving" }
+    ]
+  }
+];
+
+let current = 0;
+let scores = {};
+let studentName = "";
+
+function startQuiz() {
+  const nameInput = document.getElementById("studentName");
+  const name = nameInput ? nameInput.value.trim() : "";
+  if (!name) {
+    alert("الرجاء كتابة اسمك أولًا");
+    return;
+  }
+  studentName = name;
+  current = 0;
+  scores = {};
+  Object.keys(skills).forEach(k => scores[k] = 0);
+  renderQuestion();
+}
+
+function renderStart() {
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <img src="image.jpg" alt="تخرجت وبعدين؟" class="hero-img"
+         onerror="this.style.display='none'">
+    <h1>اكتشف <span class="gold-text">مهاراتك</span> الحقيقية</h1>
+    <div class="sub">
+      الشيت يوصّلك لباب الشركة،<br>
+      بس <strong class="gold-text">مهاراتك</strong> هي اللي تدخلك.<br><br>
+      أجب على 14 موقفًا واقعيًا، وفي النهاية نعرض لك أقوى مهارتين وأضعفهما.
+    </div>
+    <input id="studentName" class="name-input" type="text" placeholder="اكتب اسمك الكامل" />
+    <button class="btn-main" onclick="startQuiz()">ابدأ الاختبار</button>
+    <div class="brand-footer">تخرجت وبعدين؟</div>
+  `;
+}
+
+function renderQuestion() {
+  const app = document.getElementById("app");
+  const q = questions[current];
+  const progress = Math.round((current / questions.length) * 100);
+
+  app.innerHTML = `
+    <img src="image.jpg" alt="تخرجت وبعدين؟" class="hero-img compact"
+         onerror="this.style.display='none'">
+    <div class="progress"><span style="width:${progress}%"></span></div>
+    <div class="counter">السؤال ${current + 1} من ${questions.length}</div>
+    <div class="question">${q.q}</div>
+    <div id="options"></div>
+  `;
+
+  const optionsDiv = document.getElementById("options");
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => chooseOption(opt);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function chooseOption(opt) {
+  const value = (typeof opt.v === "number") ? opt.v : 1;
+  if (value > 0) {
+    scores[opt.s] += value;
+  }
+
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function sendToGoogle(data) {
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(data)
+  }).catch(err => console.error("خطأ الإرسال:", err));
+}
+
+function showResult() {
+  const app = document.getElementById("app");
+  const sorted = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+  const strong = sorted.slice(0, 2);
+  const weak = sorted.slice(-2).reverse();
+  const maxScore = Math.max(...Object.values(scores), 1);
+
+  // إرسال البيانات الأساسية فقط: الاسم، أقوى المهارات، أضعف المهارات
+  sendToGoogle({
+    name: studentName,
+    strong: strong.map(k => skills[k]).join(" / "),
+    weak: weak.map(k => skills[k]).join(" / ")
+  });
+
+  let bars = "";
+  sorted.forEach(key => {
+    const percent = Math.round((scores[key] / maxScore) * 100);
+    bars += `
+      <div class="skill-row">
+        <div class="skill-top">
+          <span>${skills[key]}</span>
+          <span>${scores[key]} نقطة</span>
+        </div>
+        <div class="bar"><span style="width:${percent}%"></span></div>
+      </div>
+    `;
+  });
+
+  app.innerHTML = `
+    <img src="image.jpg" alt="تخرجت وبعدين؟" class="hero-img compact"
+         onerror="this.style.display='none'">
+    <div class="result-title">نتيجتك يا ${studentName}</div>
+    <div class="sub">هذه النتيجة تقديرية بناءً على اختياراتك في المواقف الـ14.</div>
+
+    <div>
+      <strong>أقوى المهارات:</strong><br>
+      ${strong.map(k => `<span class="badge strong">${skills[k]}</span>`).join("")}
+    </div>
+
+    <div style="margin-top:12px">
+      <strong>المهارات الأضعف:</strong><br>
+      ${weak.map(k => `<span class="badge weak">${skills[k]}</span>`).join("")}
+    </div>
+
+    <div style="margin-top:20px">
+      <strong>تفصيل الدرجات:</strong>
+      ${bars}
+    </div>
+
+    <div class="note">
+      نصيحة: ركّز على تطوير المهارتين الأضعف عبر مواقف عملية صغيرة، مثل طلب ملاحظات، إدارة مهمة بوقت محدد، أو المشاركة في حل مشكلة جماعية.
+    </div>
+
+    <button class="btn-main" onclick="renderStart()">إعادة الاختبار</button>
+    <div class="brand-footer">تخرجت وبعدين؟</div>
+  `;
+}
+
+renderStart();
+</script>
+</body>
+</html>
