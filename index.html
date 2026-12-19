@@ -144,6 +144,14 @@
     transform: translateX(-3px);
   }
 
+  /* تمييز الخيار الذي تم اختياره سابقًا عند الرجوع */
+  .option.selected {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    font-weight: bold;
+    box-shadow: 0 0 0 2px rgba(217, 155, 0, 0.25) inset;
+  }
+
   .btn-main {
     width: 100%;
     padding: 14px;
@@ -161,6 +169,25 @@
   .btn-main:hover {
     background: linear-gradient(90deg, var(--gold), #B88200);
     color: var(--charcoal);
+  }
+
+  .btn-back {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid var(--slate);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--slate);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: .2s;
+  }
+
+  .btn-back:hover {
+    background: var(--slate);
+    color: var(--gold-light);
   }
 
   .result-title {
@@ -237,7 +264,7 @@
 <div class="card" id="app"></div>
 
 <script>
-// الرابط الجديد الخاص بك
+// رابط Google Apps Script الخاص بك
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4P_40rjbwsT4xsp1IJPSd6wYG7uNhup3yFjyhZfuaXdbb8NeaTCOmgzP3CrNNtGBU0A/exec";
 
 const skills = {
@@ -379,6 +406,7 @@ const questions = [
 let current = 0;
 let scores = {};
 let studentName = "";
+let userAnswers = [];
 
 function startQuiz() {
   const nameInput = document.getElementById("studentName");
@@ -391,6 +419,7 @@ function startQuiz() {
   current = 0;
   scores = {};
   Object.keys(skills).forEach(k => scores[k] = 0);
+  userAnswers = new Array(questions.length).fill(null);
   renderQuestion();
 }
 
@@ -421,32 +450,61 @@ function renderQuestion() {
          onerror="this.style.display='none'">
     <div class="progress"><span style="width:${progress}%"></span></div>
     <div class="counter">السؤال ${current + 1} من ${questions.length}</div>
-    <div class="question">${q.q}</div>
+    <div class="question">${current + 1}. ${q.q}</div>
     <div id="options"></div>
+    <div id="nav"></div>
   `;
 
   const optionsDiv = document.getElementById("options");
   q.options.forEach(opt => {
     const btn = document.createElement("button");
     btn.className = "option";
+    // تمييز الخيار المحفوظ سابقًا
+    if (userAnswers[current] && userAnswers[current].t === opt.t) {
+      btn.classList.add("selected");
+    }
     btn.textContent = opt.t;
     btn.onclick = () => chooseOption(opt);
     optionsDiv.appendChild(btn);
   });
+
+  // زر الرجوع للسؤال السابق
+  if (current > 0) {
+    const navDiv = document.getElementById("nav");
+    const backBtn = document.createElement("button");
+    backBtn.className = "btn-back";
+    backBtn.textContent = "↩ الرجوع للسؤال السابق";
+    backBtn.onclick = () => {
+      current--;
+      renderQuestion();
+    };
+    navDiv.appendChild(backBtn);
+  }
 }
 
 function chooseOption(opt) {
-  const value = (typeof opt.v === "number") ? opt.v : 1;
-  if (value > 0) {
-    scores[opt.s] += value;
-  }
+  // حفظ إجابة السؤال الحالي
+  userAnswers[current] = opt;
 
-  current++;
-  if (current < questions.length) {
+  if (current < questions.length - 1) {
+    current++;
     renderQuestion();
   } else {
+    recalculateScores();
     showResult();
   }
+}
+
+function recalculateScores() {
+  Object.keys(skills).forEach(k => scores[k] = 0);
+  userAnswers.forEach(opt => {
+    if (opt) {
+      const value = (typeof opt.v === "number") ? opt.v : 1;
+      if (value > 0) {
+        scores[opt.s] += value;
+      }
+    }
+  });
 }
 
 function sendToGoogle(data) {
@@ -511,9 +569,15 @@ function showResult() {
       نصيحة: ركّز على تطوير المهارتين الأضعف عبر مواقف عملية صغيرة، مثل طلب ملاحظات، إدارة مهمة بوقت محدد، أو المشاركة في حل مشكلة جماعية.
     </div>
 
+    <button class="btn-back" onclick="goBackFromResult()">↩ الرجوع لتعديل الإجابات</button>
     <button class="btn-main" onclick="renderStart()">إعادة الاختبار</button>
     <div class="brand-footer">تخرجت وبعدين؟</div>
   `;
+}
+
+function goBackFromResult() {
+  current = questions.length - 1;
+  renderQuestion();
 }
 
 renderStart();
