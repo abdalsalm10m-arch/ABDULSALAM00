@@ -42,19 +42,22 @@
     backdrop-filter: blur(6px);
   }
 
+  /* الصورة تظهر كاملة وبدون قص */
   .hero-img {
     width: 100%;
-    max-height: 300px;
-    object-fit: cover;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
     object-position: center;
     border-radius: 16px;
     display: block;
-    margin-bottom: 18px;
+    margin: 0 auto 18px;
     border: 2px solid rgba(217, 155, 0, 0.35);
+    background: var(--bg-warm);
   }
 
   .hero-img.compact {
-    max-height: 130px;
+    max-height: 140px;
     margin-bottom: 14px;
   }
 
@@ -144,7 +147,6 @@
     transform: translateX(-3px);
   }
 
-  /* تمييز الخيار الذي تم اختياره سابقًا عند الرجوع */
   .option.selected {
     background: var(--gold-soft);
     border-color: var(--gold);
@@ -257,6 +259,17 @@
     margin-top: 16px;
     font-size: 13px;
     color: var(--glass);
+  }
+
+  /* تحسين العرض على الهاتف */
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .card { padding: 16px; border-radius: 18px; }
+    .hero-img { max-height: 300px; }
+    .hero-img.compact { max-height: 110px; }
+    h1 { font-size: 21px; }
+    .question { font-size: 17px; }
+    .option { font-size: 14px; padding: 13px 14px; }
   }
 </style>
 </head>
@@ -434,7 +447,7 @@ function renderStart() {
       بس <strong class="gold-text">مهاراتك</strong> هي اللي تدخلك.<br><br>
       أجب على 14 موقفًا واقعيًا، وفي النهاية نعرض لك أقوى مهارتين وأضعفهما.
     </div>
-    <input id="studentName" class="name-input" type="text" placeholder="اكتب اسمك الكامل" />
+    <input id="studentName" class="name-input" type="text" placeholder="اكتب اسمك" />
     <button class="btn-main" onclick="startQuiz()">ابدأ الاختبار</button>
     <div class="brand-footer">تخرجت وبعدين؟</div>
   `;
@@ -456,19 +469,18 @@ function renderQuestion() {
   `;
 
   const optionsDiv = document.getElementById("options");
-  q.options.forEach(opt => {
+  q.options.forEach((opt, idx) => {
     const btn = document.createElement("button");
     btn.className = "option";
-    // تمييز الخيار المحفوظ سابقًا
     if (userAnswers[current] && userAnswers[current].t === opt.t) {
       btn.classList.add("selected");
     }
-    btn.textContent = opt.t;
+    // ترقيم الخيارات
+    btn.textContent = `${idx + 1}. ${opt.t}`;
     btn.onclick = () => chooseOption(opt);
     optionsDiv.appendChild(btn);
   });
 
-  // زر الرجوع للسؤال السابق
   if (current > 0) {
     const navDiv = document.getElementById("nav");
     const backBtn = document.createElement("button");
@@ -483,7 +495,6 @@ function renderQuestion() {
 }
 
 function chooseOption(opt) {
-  // حفظ إجابة السؤال الحالي
   userAnswers[current] = opt;
 
   if (current < questions.length - 1) {
@@ -523,7 +534,6 @@ function showResult() {
   const weak = sorted.slice(-2).reverse();
   const maxScore = Math.max(...Object.values(scores), 1);
 
-  // إرسال البيانات الأساسية فقط: الاسم، أقوى المهارات، أضعف المهارات
   sendToGoogle({
     name: studentName,
     strong: strong.map(k => skills[k]).join(" / "),
